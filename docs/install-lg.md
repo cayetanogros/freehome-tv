@@ -35,7 +35,7 @@ FreeHome TV opens. To update later, install the new package over the old one. Un
 By default the Home button still opens LG's menu. The helper changes that, and also opens FreeHome TV when the TV starts.
 
 ```sh
-ares-install -d tv home-button-helper_0.11.17_arm.ipk
+ares-install -d tv home-button-helper_0.11.18_arm.ipk
 ares-launch -d tv com.local.nativehome -p '{"nativeHomeStart":true}'
 ```
 

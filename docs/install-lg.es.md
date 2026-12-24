@@ -35,7 +35,7 @@ Se abre FreeHome TV. Para actualizar, instala el paquete nuevo encima. Si desins
 De serie, el botón Inicio sigue abriendo el menú de LG. El Helper lo cambia y además abre FreeHome TV al encender la tele.
 
 ```sh
-ares-install -d tv home-button-helper_0.11.17_arm.ipk
+ares-install -d tv home-button-helper_0.11.18_arm.ipk
 ares-launch -d tv com.local.nativehome -p '{"nativeHomeStart":true}'
 ```
 

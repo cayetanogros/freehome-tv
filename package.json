@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "build": "python3 tools/build.py",
-    "test": "node tests/favorites.cjs && node tests/stream.cjs && node tests/fast-home.cjs && node tests/renewal-core.cjs && node tests/renewal-manager.cjs && node tests/renewal-storage.cjs && node tests/renewal-transport.cjs && node tests/translations.cjs",
+    "test": "node tests/favorites.cjs && node tests/stream.cjs && node tests/fast-home.cjs && node tests/home-guard.cjs && node tests/renewal-core.cjs && node tests/renewal-manager.cjs && node tests/renewal-storage.cjs && node tests/renewal-transport.cjs && node tests/translations.cjs",
     "test:browser": "node tests/fragments.cjs && node tests/dissolve.cjs && node tests/english.cjs"
   },
   "devDependencies": {
