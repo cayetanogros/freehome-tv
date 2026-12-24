@@ -26,8 +26,7 @@ for(let b=0;12+b*4*beat<47;b++){
  put(t,4*beat,(s,x)=>.1*Math.min(1,s/.03)*Math.exp(-s*.9)*Math.sin(6.2832*hz(ch[0]-12)*s))
 }
 for(const m of [38,50,57,62,66,69])pad(47,3,m,.05)
-for(const t of [21.1,21.55,22,22.45,23.8,24.15,24.5,24.8,25.15,25.5,27,28.25,29.5,30.75,32,33.25,34.5,35.8,36,36.5,36.75,38.25,38.875,39.5])click(t)
-for(const t of [12.9,14.7,15.95,17.2,18.45,26.575,27.825,29.075,30.325,31.575,32.825,34.075,40.2,44.5])whoosh(t-.2,.55,.28)
+for(const t of [20.475,20.9,21.3,21.7,22.55,22.9,23.25,23.55,23.9,24.25,25.75,27,28.25,29.5,30.75,32,33.3,33.5,34,34.25,35.75,36.375])click(t)
 let top=0;for(let i=0;i<N;i++){const s=i/R,g=Math.min(1,s/.4)*Math.min(1,(D-s)/2.2);L[i]=Math.tanh(L[i]*1.25)*g;Q[i]=Math.tanh(Q[i]*1.25)*g;top=Math.max(top,Math.abs(L[i]),Math.abs(Q[i]))}
 const b=Buffer.alloc(44+N*4);b.write('RIFF');b.writeUInt32LE(36+N*4,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(2,22);b.writeUInt32LE(R,24);b.writeUInt32LE(R*4,28);b.writeUInt16LE(4,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(N*4,40)
 for(let i=0;i<N;i++){b.writeInt16LE(L[i]/top*29000|0,44+i*4);b.writeInt16LE(Q[i]/top*29000|0,46+i*4)}

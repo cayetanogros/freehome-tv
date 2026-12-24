@@ -2,7 +2,7 @@
 // With seconds, only saves those frames as pictures next to the output. Needs ffmpeg and Chrome.
 const {chromium}=require('playwright-core'),{spawn,execFileSync}=require('child_process'),fs=require('fs'),os=require('os'),path=require('path')
 const [lang,out,...only]=process.argv.slice(2),root=path.resolve(__dirname,'../..'),work=path.join(os.tmpdir(),'freehome-frames')
-for(const [name,dir] of [['espacio-4','default'],['espacio-1','default'],['cine-3','cine'],['neon-3','default'],['paisaje-3','default'],['paisaje-2','default'],['espacio-3','default'],['macro-2','default'],['samurai','cine']]){
+for(const [name,dir] of [['espacio-4','default'],['espacio-1','default'],['cine-3','cine'],['neon-3','default'],['paisaje-3','default'],['espacio-3','default'],['macro-2','default'],['samurai','cine']]){
  const to=path.join(work,name);if(fs.existsSync(to))continue
  fs.mkdirSync(to,{recursive:true});execFileSync('ffmpeg',['-v','error','-i',root+'/app/media/'+dir+'/'+name+'.mp4','-vf','fps=24,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080','-frames:v','241','-q:v','3',to+'/%04d.jpg'])
 }
@@ -11,6 +11,12 @@ const stills=process.env.STILLS?.split(':')||['default/neon-3','default/paisaje-
 stills.forEach((file,i)=>{
  const to=path.join(work,'still-'+(i+1));fs.mkdirSync(to,{recursive:true})
  execFileSync('ffmpeg',['-v','error','-y','-i',file,'-vf','scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080','-frames:v','1','-update','1','-q:v','2',to+'/0001.jpg'])
+})
+// Four videos for the screensaver part. Use your own with SAVER=a.mp4:b.mp4:c.mp4:d.mp4
+const saver=process.env.SAVER?.split(':')||['default/espacio-1','default/paisaje-3','cine/cine-3','cine/cine-5'].map(n=>root+'/app/media/'+n+'.mp4')
+saver.forEach((file,i)=>{
+ const to=path.join(work,'saver-'+(i+1));fs.mkdirSync(to,{recursive:true})
+ execFileSync('ffmpeg',['-v','error','-y','-i',file,'-vf','fps=24,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080','-frames:v','241','-q:v','2',to+'/%04d.jpg'])
 })
 ;(async()=>{
  const b=await chromium.launch({channel:'chrome',args:['--allow-file-access-from-files','--disable-web-security']})
