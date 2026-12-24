@@ -2,7 +2,7 @@
 
 <p align="center"><b>A quiet home screen for LG and Samsung TVs. Your apps, your background, no ads.</b><br>English · <a href="README.es.md">Español</a></p>
 
-<p align="center"><a href="docs/freehome-tv-en.mp4"><img src="docs/img/video-en.jpg" width="820" alt="Watch the 54-second video"></a><br><a href="docs/freehome-tv-en.mp4">▶ Watch the video (54 s)</a></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/cayetanogros/freehome-tv@main/docs/freehome-tv-en.mp4"><img src="docs/img/video-en.jpg" width="820" alt="Watch the 54-second video"></a><br><a href="https://cdn.jsdelivr.net/gh/cayetanogros/freehome-tv@main/docs/freehome-tv-en.mp4">▶ Watch the video (54 s)</a></p>
 
 ## The problem
 
