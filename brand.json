@@ -1,0 +1,11 @@
+{
+  "name": "FreeHome TV",
+  "id": "com.freehome.tv",
+  "samsungPackage": "FreeHomeTV",
+  "vendor": "FreeHome",
+  "version": "1.0.0",
+  "accent": "",
+  "studio": "",
+  "media": "https://raw.githubusercontent.com/cayetanogros/freehome-tv/main/app/media/",
+  "weather": null
+}

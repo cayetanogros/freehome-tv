@@ -1,0 +1,17 @@
+{
+  "name": "freehome-tv",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "test": "node tests/favorites.cjs && node tests/stream.cjs && node tests/fast-home.cjs && node tests/renewal-core.cjs && node tests/renewal-manager.cjs && node tests/renewal-storage.cjs && node tests/renewal-transport.cjs && node tests/translations.cjs",
+    "test:browser": "node tests/fragments.cjs && node tests/dissolve.cjs && node tests/english.cjs"
+  },
+  "devDependencies": {
+    "@webos-tools/cli": "^3.2.6",
+    "acorn": "^8.15.0",
+    "acorn-walk": "^8.3.4",
+    "playwright-core": "^1.57.0"
+  }
+}

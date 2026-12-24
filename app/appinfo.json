@@ -1,0 +1,13 @@
+{
+ "id": "com.freehome.tv",
+ "version": "1.0.0",
+ "vendor": "FreeHome",
+ "type": "web",
+ "main": "index.html",
+ "title": "FreeHome TV",
+ "icon": "freehome-80.png",
+ "largeIcon": "freehome-130.png",
+ "resolution": "1920x1080",
+ "disableBackHistoryAPI": true,
+ "iconColor": "#101116"
+}

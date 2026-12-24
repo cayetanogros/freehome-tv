@@ -1,0 +1,289 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>FreeHome TV</title>
+<style>
+*{box-sizing:border-box;cursor:none!important;user-select:none}body{margin:0;color:white;font:2vw Arial,sans-serif;background:#061421;overflow:hidden}
+main{height:100vh;padding:5vh 6vw;background:linear-gradient(transparent 25%,#071523 74%),radial-gradient(circle at 75% 27%,#fff5cd 0 4%,transparent 4.1%),linear-gradient(155deg,#102439,#437883 48%,#ffb886 71%);position:relative;isolation:isolate}
+main.noche{background:radial-gradient(ellipse at 70% 0,#294062,#090e1b 72%)}main.bosque{background:linear-gradient(150deg,#35645e,#071f20 66%)}
+main:before,main:after{content:'';position:absolute;inset:0;z-index:-2;background:#10263388;clip-path:polygon(0 26%,19% 46%,36% 35%,60% 48%,90% 29%,100% 32%,100% 100%,0 100%)}
+main:after{background:linear-gradient(#14334499,#061421 75%);clip-path:polygon(0 39%,24% 51%,55% 40%,80% 47%,100% 34%,100% 100%,0 100%)}
+header{display:flex;align-items:center;font-size:1.55vw;letter-spacing:.15em}img{width:3.3vw;margin-right:1vw;border-radius:25%}
+#time{font-size:7vw;letter-spacing:-.05em;margin-top:3vh}#date{font-size:1.7vw}#panel{position:absolute;bottom:7vh;width:88vw}
+nav{display:flex;margin-bottom:4vh}button{font:inherit;color:inherit;background:transparent;border:0;border-radius:1vw;outline:none}
+nav button{font-size:1.5vw;padding:1.2vh 1.4vw;margin-right:.6vw;color:#cad9df}nav .active{background:#ffffff24;color:white}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);grid-gap:2vw;height:26vh;align-content:start}
+#grid button{height:11vh;background:#20374c;font-size:1.55vw;font-weight:bold}
+#grid.expanded{height:33vh;grid-row-gap:1.5vh}#grid.expanded button{height:10vh}
+#grid button.tile{display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:1.32vw}
+.tile:before{content:"";width:2.55vw;height:2.55vw;background:var(--logo) center/contain no-repeat;margin-right:.65vw;flex:none}
+.tile.wide:before{width:3.85vw;height:3.85vw}
+#grid button.edit{font-size:1.18vw}
+#grid.scroll{overflow:hidden;padding:1vh .8vw;margin:0 -.8vw;height:35vh}
+#grid.scroll #grid button.moving{background:#ffcf80!important;color:#172739;box-shadow:0 0 0 .24vw white}
+#grid button.moving:before{filter:brightness(.2)}
+button:focus{transform:none}
+#grid button.long{font-size:1.04vw;white-space:normal;line-height:1.15}
+#grid button.long:before{width:2vw}
+#grid button.moving{background:#ffcf80!important;color:#172739;box-shadow:0 0 0 .24vw white}
+#grid button.moving:before{filter:brightness(.2)}
+button:focus{box-shadow:0 0 0 .22vw #fff,0 1vh 3vh #0006;transform:scale(1.05)}
+small{display:block;color:#c1d5e0;font-size:1.25vw;margin-top:3vh}
+#stage{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#stage img,#stage video{width:100%;height:100%;object-fit:cover;border-radius:0;margin:0}
+#stage:not(:empty):after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,var(--shade,1)) 0%,rgba(0,0,0,0) var(--height,100%))}
+#editor{position:absolute;left:6vw;bottom:7vh;width:88vw;background:#091b2eee;border-radius:1vw;padding:2vw}
+#editor input{display:block;width:100%;padding:1vw;margin:1vw 0;font:1.55vw Arial;border:0;border-radius:.5vw}
+#editor input:focus{outline:.24vw solid #ffcf80}
+#editor button{background:#275977;padding:.8vw 1.5vw;margin-right:1vw;font-size:1.5vw}
+#editor button:focus{background:#ffcf80;color:#142536}
+[hidden]{display:none!important}
+#phone{position:absolute;inset:15vh 15vw;background:#091b2efa;border-radius:2vw;display:flex;align-items:center;padding:4vw;line-height:1.45}
+#qr svg{display:block;width:25vw;height:25vw;margin-right:4vw}
+#phone button{background:#275977;padding:1vw 2vw;font-size:1.5vw}
+#message{font-size:1.6vw}
+</style>
+<link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="minimal.css"><link rel="stylesheet" href="schedule.css"><link rel="stylesheet" href="settings.css"><link rel="stylesheet" href="panels.css"><main><section id="gallery" hidden><h1></h1><div id="overview"><img id="poster" alt=""><div id="tools"></div></div><div id="kinds"></div><div id="groups"></div><div id="cards"></div><footer></footer></section><section id="phone" hidden><div id="qr"></div><div><strong>Desde el móvil</strong><p id="message"></p><button id="cancelPhone">Cancelar</button></div></section><div id="stage"></div><section id="editor" hidden><label id="title" for="link"></label><input id="link" aria-describedby="notice" type="url" maxlength="8192" autocomplete="off" spellcheck="false"><button>Vista previa</button><button>Guardar</button><button>Cancelar</button><small id="notice"></small></section><header><img src="freehome.png" alt="FreeHome TV"></header><div id="homeInfo"><div id="time"></div><div id="date"></div><div id="homeWeather" hidden></div></div><div id="panel"><nav></nav><div id="grid"></div><div id="favoriteName"></div><small></small></div></main>
+<script src="brand.js"></script><script src="lang-en.js"></script><script src="i18n.js"></script><script src="settings.js"></script><script>
+const $=q=>document.querySelector(q), grid=$('#grid'),nav=$('nav'),hint=$('#panel small')
+function tick(){let d=new Date();$('#time').textContent=d.toTimeString().slice(0,5);$('#date').textContent=d.toLocaleDateString(LOCALE,{weekday:'long',day:'numeric',month:'long'})}
+tick();setInterval(tick,10000)
+let apps=[['Netflix','netflix','761626'],['YouTube','youtube.leanback.v4','bd2926'],['Prime Video','amazon','12639c'],['Disney+','com.disney.disneyplus-prod','154692'],['Apple TV','com.apple.appletv','252830'],['Spotify','spotify-beehive','136543'],['Plex','cdp-30','86561c'],['TV en directo','com.webos.app.livetv'],['Internet','com.webos.app.browser'],['Centro de hogar','com.webos.app.homeconnect']]
+let inputs=[1,2,3,4].map(n=>['HDMI '+n,'com.webos.app.hdmi'+n,'275977'])
+const extra=[["Apps", "com.webos.app.discovery", "20374c", "apps"], ["HBO Max", "com.wbd.stream", "20374c", "hbo"], ["Reproductor multimedia", "com.webos.app.mediadiscovery", "20374c", "media"], ["Visionado múltiple", "com.webos.app.multiviewsettings", "20374c", "multiview"], ["LG Channels", "com.webos.app.lgchannels", "20374c", "channels"], ["Deportes", "com.webos.app.sportsteamsettings", "20374c", "sports"], ["LG Gallery+", "com.webos.app.lifeonscreen", "20374c", "gallery"], ["Amazon Alexa", "amazon.alexa.view", "20374c", "alexa"], ["Cámara", "com.webos.app.camera", "20374c", "camera"], ["Developer Mode", "com.palmdts.devmode", "20374c", "devmode"], ["LG Link", "com.webos.app.lglink-full", "20374c", "link"], ["Mantenimiento de memoria", "com.webos.app.storagemanager", "20374c", "storage"]]
+const catalog=apps.concat(inputs,extra)
+let pref=JSON.parse(localStorage.freehome||'{"theme":0,"color":true,"hidden":[]}'),tab=0,bridge
+if(!pref.inputsInitialized){
+ inputs.forEach((_,i)=>pref.hidden.push(apps.length+i))
+ pref.inputsInitialized=true
+}
+if(!pref.extraFavorites)pref.extraFavorites=[]
+const themes=['','noche','bosque']
+function save(){localStorage.freehome=JSON.stringify(pref);$('main').className=themes[pref.theme]}
+save()
+function launch(a){
+ if(!window.PalmServiceBridge){hint.textContent='Vista previa · '+a[0]+' se abre en la tele';return}
+ hint.textContent='Abriendo '+a[0]+'…'
+ bridge=new PalmServiceBridge()
+ bridge.onservicecallback=s=>{let r=JSON.parse(s);hint.textContent=r.returnValue?'Listo':'No se pudo abrir '+a[0]+' · '+(r.errorText||'Comprueba que esté instalada')}
+ bridge.call('luna://com.webos.applicationManager/launch',JSON.stringify({id:a[1]}))
+}
+function button(parent,label,fn,color){let b=document.createElement('button');b.textContent=label;b.onclick=fn;if(color&&pref.color)b.style.background='#'+color;parent.appendChild(b);return b}
+const logos=['netflix','youtube','primevideo','disney','apple','spotify','plex','tv','globe','house']
+// Card colours for the 'Color de marca' background; the logo on top is white.
+const tints={netflix:'#bc1825',youtube:'#fa3326',primevideo:'#007fae',disney:'#19336d',apple:'#222222',spotify:'#168c49',plex:'#b87a08','hdmi-port':'#000000',hbo:'#000000'}
+function tile(a,label,fn,color){
+ const icon=logos[apps.indexOf(a)]||(inputs.includes(a)?'hdmi-port':a[3]||'apps')
+ const b=button(grid,label,fn,tab===0?null:color)
+ b.className='tile'+(['primevideo','plex'].includes(icon)?' wide':'')+(tab===2?' edit':'')
+ if(label.length>15)b.className+=' long'
+ const port=inputs.indexOf(a)
+ const title=port<0?a[0]:portLabel(port)
+ b.setAttribute('aria-label',title)
+ if(tab===MANAGE)b.setAttribute('aria-pressed',String(label.startsWith('✓')))
+ {
+  if(['netflix','youtube','spotify','plex'].includes(icon))b.style.setProperty('--brand','url("minimal/'+icon+'.svg")')
+  if(typeof config==='function'&&tab!==MANAGE){b.textContent='';const em=document.createElement('em');em.textContent=title;b.appendChild(em)}
+  if(icon==='apple')b.className+=' apple'
+  if(inputs.includes(a)){b.className+=' input';b.setAttribute('data-port',String(port+1));if(portImage(port))b.style.setProperty('--brand',portImage(port))}
+ }
+ b.onfocus=()=>{
+  if(tab===MANAGE)hint.textContent=title+'  ·  '+(label.startsWith('✓')?'OK para quitar':'OK para añadir')+'  ·  '+favorites().length+' seleccionados'
+  if(tab!==MANAGE){
+   const i=Array.from(grid.children).indexOf(b)
+   if(tab!==1)showFavorites(i)
+   const name=$('#favoriteName')
+   name.textContent=title
+   const middle=b.offsetLeft+b.offsetWidth/2
+   name.style.left=Math.max(name.offsetWidth/2,Math.min(grid.offsetWidth-name.offsetWidth/2,middle))+'px'
+   return
+  }
+  if(grid.children.length<=15)return
+  const row=Math.floor(Array.from(grid.children).indexOf(b)/5)
+  const top=Math.max(0,Math.min(row-1,Math.ceil(grid.children.length/5)-3))
+  grid.scrollTop=top*(grid.children[5].offsetTop-grid.children[0].offsetTop)
+ }
+ b.style.setProperty('--tint',tints[icon]||'#2b2f38')
+ b.style.setProperty('--logo','url("icons/'+icon+'.svg'+'")')
+}
+let draft=null,position=-1
+function favorites(){
+ const list=catalog.filter((a,i)=>extra.includes(a)?pref.extraFavorites.includes(a[1]):!pref.hidden.includes(i))
+ const order=pref.order||[]
+ const rank=a=>{const n=order.indexOf(a[1]);return n<0?order.length+catalog.indexOf(a):n}
+ return list.sort((a,b)=>rank(a)-rank(b))
+}
+function pick(i){
+ if(draft){
+  pref.order=draft.map(a=>a[1])
+  save()
+  draft=null
+ }else draft=favorites()
+ position=i
+ render()
+ grid.children[i].focus()
+}
+function move(k){
+ const last=draft.length-1
+ let dest=position+({37:-1,38:-5,39:1,40:5})[k]
+ if(k===40&&Math.floor(position/5)<Math.floor(last/5))dest=Math.min(last,dest)
+ if(dest<0||dest>last)return
+ draft.splice(dest,0,draft.splice(position,1)[0])
+ position=dest
+ render()
+ grid.children[dest].focus()
+}
+;['Favoritos','Entradas','Ajustes'].forEach((t,i)=>button(nav,t,()=>openSection(i,true)))
+function showFavorites(index){
+ const n=grid.children.length
+ const count=typeof config==='function'?config().count:7
+ const start=Math.max(0,Math.min(index-Math.floor(count/2),n-count))
+ Array.from(grid.children).forEach((el,j)=>el.hidden=j<start||j>=start+count)
+ grid.className=(start?'moreLeft ':'')+(start+count<n?'moreRight':'')
+}
+function render(){
+ if(typeof applyInterface==='function')document.body.classList.toggle('onHome',tab===0)
+ if(document.body)document.body.classList.toggle('settingsOpen',tab===SETTINGS)
+ $('#panel').className=tab===0?'minimal':tab===SETTINGS?'hub':tab===1?'minimal ports':tab===SORT?'minimal sorting':'manager'
+ if(typeof applyMinimal==='function')applyMinimal()
+ $('#favoriteName').textContent=''
+ Array.from(nav.children).forEach((b,i)=>b.className=i===Math.min(tab,2)?'active':'')
+ grid.innerHTML=''
+ if(tab===SETTINGS){drawSettings();return}
+ hint.textContent=['↑ para cambiar de sección · OK para abrir · Mantén Atrás para salir','Elige la entrada que quieres ver','OK para añadir o quitar aplicaciones y entradas HDMI','OK para cambiar el fondo o el color de los iconos'][tab]
+ if(tab===0||tab===4){
+ const list=draft||favorites()
+ if(tab===4)hint.textContent=draft?'Flechas para mover · OK para guardar · Atrás para cancelar':'Elige un favorito y pulsa OK para moverlo'
+ list.forEach((a,i)=>{
+  tile(a,a[0],()=>tab===4?pick(i):launch(a),a[2])
+  if(draft&&position===i)grid.children[i].className+=' moving'
+ })
+ }else (tab===1?inputs:catalog).forEach((a,i)=>{
+ if(tab===1&&portSettings(i).hidden)return
+ const added=extra.includes(a)
+ let h=added?!pref.extraFavorites.includes(a[1]):pref.hidden.includes(i)
+ if(tab===2)tile(a,(h?'＋ ':'✓ ')+a[0],()=>{
+ if(added){
+  pref.extraFavorites=h?pref.extraFavorites.concat(a[1]):pref.extraFavorites.filter(x=>x!==a[1])
+  refresh(i)
+  return
+ }
+ if(h)pref.hidden=pref.hidden.filter(x=>x!==i);else pref.hidden.push(i);refresh(i)},h?null:'23665e')
+ else if(tab===1||!h)tile(a,a[0],()=>launch(a),a[2])
+ })
+ if(typeof applyMinimal==='function')Array.from(grid.children).forEach(b=>{b.style.removeProperty('background');if(tab===2)b.classList.toggle('picked',b.textContent.startsWith('✓'))})
+ if(tab===MANAGE&&typeof config==='function')Array.from(grid.children).forEach(b=>{if(b.classList.contains('picked')){const mark=document.createElement('span');mark.className='mark';mark.textContent='✓';b.appendChild(mark)}})
+ grid.scrollTop=0
+ if(grid.children.length>15&&!draft)hint.textContent+=' · ↓ Más accesos'
+ grid.className=grid.children.length>15?'expanded scroll':grid.children.length>10?'expanded':''
+ if(tab===1){
+  hint.textContent=''
+  if(!grid.children.length)button(grid,'Mostrar entradas',()=>openGroup(5,3))
+  return
+ }
+ if(tab===SORT&&grid.children.length){
+  showFavorites(position<0?0:position)
+  hint.textContent=draft?'← →  Mover   ·   OK  Guardar   ·   Atrás  Cancelar':'OK  Mover favorito'
+ }
+ if(!grid.children.length)button(grid,'Añadir favoritos',()=>{groupIndex=0;optionIndex=0;openList(MANAGE)})
+ if(tab===0){hint.textContent='';showFavorites(0)}
+}
+function refresh(i){save();render();grid.children[i].focus()}
+let lastOK=0
+function activate(){
+ const b=document.activeElement
+ if(b && (b.parentNode===nav||b.parentNode===grid))b.onclick()
+ else grid.firstChild.focus()
+}
+document.addEventListener('mousedown',e=>e.preventDefault(),true)
+document.addEventListener('click',e=>{
+ if(!e.isTrusted)return
+ e.preventDefault()
+ e.stopImmediatePropagation()
+ if(Date.now()-lastOK<=300)return
+ if(portField)return
+ if(typeof renewal!=='undefined'&&renewal.key(e))return
+ if(typeof scheduleKey==='function'&&scheduleKey(e))return
+ if(typeof customKey==='function'&&customKey(e))return
+ if(typeof galleryKey!=='undefined'&&galleryKey(e))return
+ if(typeof phone!=='undefined'&&!phone.hidden)return
+ if(typeof editor!=='undefined'&&!editor.hidden){
+  if(choices.includes(document.activeElement))document.activeElement.click()
+  return
+ }
+ activate()
+},true)
+document.onkeydown=e=>{
+ if(portField){
+  if([13,461,27,1001].includes(e.keyCode)){e.preventDefault();lastOK=Date.now();portField.finish(e.keyCode===13)}
+  return
+ }
+ if(typeof renewal!=='undefined'&&renewal.key(e))return
+ if(typeof scheduleKey==='function'&&scheduleKey(e))return
+ if(typeof customKey==='function'&&customKey(e))return
+ if(typeof galleryKey!=='undefined'&&galleryKey(e))return
+ if(typeof phone!=='undefined'&&!phone.hidden){
+  e.preventDefault()
+  if(!e.repeat&&[461,27,1001,13].includes(e.keyCode))stopPhone()
+  return
+ }
+ if(typeof editor!=='undefined'&&!editor.hidden)return editorKey(e)
+ const k=e.keyCode,b=document.activeElement
+ if(k===13||e.key==='Enter'){
+  e.preventDefault()
+  lastOK=Date.now()
+  if(!e.repeat)activate()
+  return
+ }
+ if(k===461||k===27||k===1001){
+  e.preventDefault()
+  // webOS gestiona la pulsación larga de Atrás y abre Inicio.
+  if(!e.repeat){
+   if(choosingWall){closeWallPicker();return}
+   if(portEdit>=0){exitPort();return}
+   if(draft){const i=position;draft=null;render();grid.children[i].focus();return}
+   if(tab===MANAGE||tab===SORT){openGroup(0,tab===SORT?1:0);return}
+   if(tab===SETTINGS&&grid.contains(document.activeElement)&&Array.from(grid.children).indexOf(document.activeElement)>=settingGroups.length){grid.children[groupIndex].focus();return}
+   tab=0
+   render()
+   grid.firstChild.focus()
+  }
+  return
+ }
+ if(k<37||k>40)return
+ e.preventDefault()
+ if(draft){move(k);return}
+ const inNav=b.parentNode===nav,p=inNav?nav:grid,i=Array.from(p.children).indexOf(b)
+ if(i<0){nav.children[Math.min(tab,2)].focus();return}
+ if(inNav){
+  if(k===40){
+   if(i===2){openGroup(groupIndex);return}
+   if(tab===0)showFavorites(0)
+   grid.firstChild.focus();return
+  }
+  if(k===38)return
+  const next=i+(k===37?-1:1)
+  if(!nav.children[next])return
+  openSection(next,false)
+  nav.children[next].focus()
+  return
+ }
+ if(tab===SETTINGS){settingsArrow(k,i);return}
+ if(tab===SORT&&grid.firstChild.className?.includes('tile')){
+  if(k===38){openGroup(0,1);return}
+  if(k===37||k===39){
+   const next=i+(k===37?-1:1)
+   if(grid.children[next]){showFavorites(next);grid.children[next].focus()}
+  }
+  return
+ }
+ if(tab===0){
+  if(k===38){nav.firstChild.focus();return}
+  if(k===40)return
+  const next=i+(k===37?-1:1)
+  if(grid.children[next]){showFavorites(next);grid.children[next].focus()}
+  return
+ }
+ if(k===38&&i<5&&tab!==1){openGroup(0,tab===SORT?1:0);return}
+ const target=k===37?p.children[i-1]:k===39?p.children[i+1]:k===38?(i<5?nav.children[Math.min(tab,2)]:p.children[i-5]):p.children[i+5]
+ if(target)target.focus()
+}
+render();grid.firstChild.focus()
+</script><script src="loop-index.js"></script><script src="fragments.js"></script><script src="loop.js"></script><script src="stream.js"></script><script src="background.js"></script><script src="qr.js"></script><script src="phone.js"></script><script src="library.js"></script><script src="info.js"></script><script src="schedule.js"></script><script src="gallery.js"></script><script src="customize.js"></script><script src="profiles.js"></script><script src="renew.js"></script><script src="home-return.js"></script><script src="studio.js"></script></html>

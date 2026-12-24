@@ -1,0 +1,98 @@
+<!doctype html><meta charset="utf-8"><title>FreeHome TV promo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#08090b;color:#f6f3ec;font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.f{position:absolute;inset:0;opacity:0;overflow:hidden}.c{position:absolute;left:0;right:0;text-align:center}
+h1{font-weight:600;font-size:92px;letter-spacing:-2.5px;line-height:1.08;margin:0}
+#glow{position:absolute;inset:-60px;filter:blur(90px) saturate(1.3);background-size:cover;background-position:center;opacity:0}
+#tv{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:50% 0;overflow:hidden;background:#000;opacity:0}
+#tv iframe,#tv img{position:absolute;inset:0;width:1920px;height:1080px;border:0}
+#cap{position:absolute;left:0;right:0;top:884px;text-align:center;font-size:66px;font-weight:600;letter-spacing:-1.4px}#sub{position:absolute;left:0;right:0;top:976px;text-align:center;font-size:33px;font-weight:500;color:#d9d2c4}
+.full{position:absolute;inset:0;width:1920px;height:1080px}
+.box{position:absolute;border:5px solid #ffcf80;border-radius:18px;box-shadow:0 0 0 3000px #000000a8;opacity:0}
+.tag{position:absolute;background:#ffcf80;color:#191207;font-weight:700;font-size:46px;padding:14px 32px;border-radius:16px;opacity:0;white-space:nowrap}
+#browser{position:absolute;left:260px;top:60px;width:1400px;height:790px;border-radius:20px;overflow:hidden;background:#1b1c20;box-shadow:0 40px 120px #000c}#browser i{position:absolute;top:19px;width:16px;height:16px;border-radius:50%;background:#4a4b52}
+#browser div{position:absolute;inset:54px 0 0;overflow:hidden}#browser img{width:1400px;display:block}
+</style>
+<div class="f" id="a"><h1 class="c" id="a1" style="top:430px"></h1></div>
+<div class="f" id="b"><img class="full" id="lg"><div class="box" id="box"></div><div class="tag" id="tag"></div></div>
+<div class="f" id="c"><img class="full" id="ss"></div><div class="tag" id="adtag" style="left:0;right:0;margin:auto;width:max-content;top:760px;font-size:62px;padding:22px 46px"></div>
+<div class="f" id="d"><h1 class="c" id="d1" style="top:488px"></h1></div>
+<div id="glow"></div><div id="tv"><iframe id="app"></iframe></div>
+<div class="f" id="i"><div id="browser"><i style="left:24px"></i><i style="left:52px"></i><i style="left:80px"></i><div><img id="studio"></div></div></div>
+<div id="cap"></div><div id="sub"></div>
+<div class="f" id="j"><img class="full" id="endbg" style="object-fit:cover"><div class="full" style="background:linear-gradient(#08090bd0,#08090ba0 40%,#08090bf0)"></div><img id="logo" src="../../brand/logo.png" style="position:absolute;left:560px;top:290px;width:800px"><div class="c" id="j1" style="top:540px;font-size:58px;font-weight:600"></div><div class="c" id="j2" style="top:636px;font-size:38px;font-weight:500;color:#d9d2c4"></div><div class="c" style="top:780px;font-size:44px;font-weight:600;color:#e5c494">github.com/cayetanogros/freehome-tv</div></div>
+<script>
+const q=new URLSearchParams(location.search),lang=q.get('lang')||'en',FR=q.get('frames'),$=s=>document.querySelector(s)
+const T={en:{a:'You just wanted to watch something.',tags:['A promo banner','Themes you never open','A wall of apps','And even more cards'],ad:'And ads. On a TV you paid for.',d:'Home should be simple.',
+ caps:[[17.4,20.2,'Just your apps','Your background, the time, and nothing else'],[20.2,23,'No ads on your home screen','Your favorites, one press away'],[23,27,'Keep what you use','Remove the rest'],[27,37,'Make it completely yours','Cards, size, shape, colors, clock, position'],[37,39.6,'Your own videos and photos','Upload them or paste a direct link'],[39.6,42.4,'A background for every moment','Changes by itself during the day'],[42.4,47.4,'Manage it from your browser','Studio, an optional panel for your own hosting']],j1:'Free and open source',j2:'LG webOS  ·  Samsung Tizen (beta)'},
+es:{a:'Solo querías ver algo.',tags:['Un banner promocional','Temas que nunca abres','Un muro de apps','Y todavía más tarjetas'],ad:'Y publicidad. En una tele que ya pagaste.',d:'El inicio debería ser sencillo.',
+ caps:[[17.4,20.2,'Solo tus apps','Tu fondo, la hora y nada más'],[20.2,23,'Sin anuncios en el inicio','Tus favoritos, a un toque'],[23,27,'Quédate con lo que usas','Quita todo lo demás'],[27,37,'Personalízalo por completo','Tarjetas, tamaño, forma, colores, reloj, posición'],[37,39.6,'Tus propios vídeos y fotos','Súbelos o pega un enlace directo'],[39.6,42.4,'Un fondo para cada momento','Cambia solo a lo largo del día'],[42.4,47.4,'Contrólalo desde el navegador','Studio, un panel opcional para tu propio alojamiento']],j1:'Gratis y de código abierto',j2:'LG webOS  ·  Samsung Tizen (beta)'}}[lang]
+$('#a1').textContent=T.a;$('#d1').textContent=T.d;$('#adtag').textContent=T.ad;$('#j1').textContent=T.j1;$('#j2').textContent=T.j2
+$('#lg').src='../img/before-lg-'+lang+'.jpg';$('#ss').src='../img/before-samsung-'+lang+'.jpg';$('#studio').src='../img/studio-'+lang+'.jpg'
+const clamp=x=>Math.max(0,Math.min(1,x)),io=x=>(x=clamp(x))<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,out=x=>1-Math.pow(1-clamp(x),3)
+const mix=(a,b,x)=>a+(b-a)*x,fade=(t,a,b,i=.45,o=.4)=>Math.min(clamp((t-a)/i),clamp((b-t)/o))
+let W,step=0
+const run=code=>W.eval(code)
+async function setup(){
+ const f=$('#app');f.src='../../app/index.html';await new Promise(r=>f.onload=r);W=f.contentWindow
+ run(`pref.builtIn=false;pref.wall=null;pref.place={name:LANG==='es'?'París':'Paris',lat:0,lon:0};runPlaylist=()=>{};armIdle=()=>{};resetInterface=()=>document.body.classList.remove('recent','quiet');retryAfter=Infinity;
+ weatherData={temperature_2m:18.4,weather_code:0,time:Date.now()/1000};stage.innerHTML='<img id="w" style="width:100%;height:100%;object-fit:cover">';
+ function look(o,shade=75,height=62){pref.minimal={...minimalDefaults,weatherOn:1,...o};styleStage({...defaults('wall'),shade,height});tab=0;render();grid.firstChild.focus();homeInfo()}look({})`)
+ await Promise.all([...document.images].filter(i=>i.src&&!i.complete).map(i=>new Promise(r=>i.onload=i.onerror=r)))
+}
+// [time, action]. Each one runs once, in order.
+const acts=[
+ [20.6,`showFavorites(1);grid.children[1].focus()`],[21.1,`grid.children[2].focus()`],[21.6,`grid.children[3].focus()`],[22.1,`grid.children[4].focus()`],
+ [23,`openList(MANAGE)`],[23.9,`grid.children[7].focus()`],[24.4,`grid.children[7].onclick()`],[24.9,`grid.children[8].focus()`],[25.3,`grid.children[8].onclick()`],[25.8,`grid.children[9].focus()`],[26.2,`grid.children[9].onclick()`],
+ [27,`look({back:0,shape:1,count:8,accent:1})`],[28,`grid.children[1].focus()`],[28.5,`grid.children[2].focus()`],
+ [29,`look({back:1,shape:2,count:7,accent:2,color:1,transparency:30})`],[30,`grid.children[3].focus()`],
+ [31,`look({back:3,count:5,align:1,zoom:140,accent:0})`],[32,`grid.children[1].focus()`],
+ [33,`look({back:2,shape:1,count:6,place:1,size:130,align:2,accent:1},60,100)`],[34,`grid.children[2].focus()`],
+ [35,`look({back:3,shape:1,count:9,radius:60,accent:3,brand:1})`],[36,`grid.children[4].focus()`],
+ [37,`openGallery('wall')`],[37.8,`cards.children[1].focus()`],[38.1,`cards.children[1].click()`],[38.7,`cards.children[2].focus()`],[39,`cards.children[2].click()`],
+ [39.6,`leaveGallery();openSchedule();sceneRow=0;selectedScene=scheduleDraft.scenes[0];drawSchedule()`],[40.2,`selectedScene=scheduleDraft.scenes[1];drawSchedule()`],[40.8,`selectedScene=scheduleDraft.scenes[2];drawSchedule()`],[41.4,`selectedScene=scheduleDraft.scenes[3];drawSchedule()`]
+]
+const walls=[[0,'paisaje-1'],[27,'espacio-1'],[29,'cine-3'],[31,'neon-3'],[33,'paisaje-3'],[35,'macro-2'],[47,'samurai']]
+async function wall(img,t){
+ const [from,name]=walls.filter(w=>w[0]<=t).pop(),n=1+Math.floor((t-(from||15))*24)%(name==='samurai'?208:240)
+ const src=FR+'/'+name+'/'+String(Math.max(1,n)).padStart(4,'0')+'.jpg'
+ if(img.dataset.src!==src){img.dataset.src=src;img.src=src;await img.decode().catch(()=>{})}
+ return src
+}
+window.frame=async function(t){
+ // Hook
+ $('#a').style.opacity=fade(t,.2,3.2,.6);$('#a1').style.transform=`translateY(${mix(26,0,out((t-.2)/.9))}px)`
+ // LG factory menu, one part after another
+ $('#b').style.opacity=fade(t,3.2,8.75,.12,.2);$('#lg').style.transform=`scale(${mix(1.08,1,out((t-3.2)/1.2))})`
+ const zones=[[250,14,1640,440,300,480],[22,456,1876,118,700,600],[22,588,1876,142,700,300],[22,750,1876,308,640,560]]
+ const k=Math.floor((t-4.5)/1.02),z=zones[Math.max(0,Math.min(3,k))],local=t-4.5-Math.max(0,k)*1.02
+ $('#box').style.cssText+=`;left:${z[0]}px;top:${z[1]}px;width:${z[2]}px;height:${z[3]}px;opacity:${k<0?0:clamp(local/.16)}`
+ const tag=$('#tag');tag.textContent=T.tags[Math.max(0,Math.min(3,k))];tag.style.top=z[5]+'px';tag.style.left=(960-tag.offsetWidth/2)+'px';tag.style.opacity=k<0?0:clamp(local/.16);tag.style.transform=`scale(${mix(.9,1,out(local/.3))})`
+ // Samsung factory menu: move in on the advert, then switch off
+ const s=io((t-9.5)/1.2),off=io((t-12.6)/.42)
+ $('#c').style.opacity=t<8.6||t>13.05?0:clamp((t-8.6)/.12);$('#ss').style.transformOrigin='100% 0%';$('#ss').style.transform=`scale(${mix(1.03,2.15,s)})`
+ $('#c').style.transform=`scale(${mix(1,.4,clamp((off-.6)/.4))},${mix(1,.004,off)})`
+ $('#adtag').style.opacity=fade(t,10.2,12.55,.2,.12);$('#adtag').style.transform=`scale(${mix(.88,1,out((t-10.2)/.35))})`
+ $('#d').style.opacity=fade(t,13.15,15.2,.45,.35);$('#d1').style.transform=`scale(${mix(1,1.035,(t-13.1)/2.1)})`
+ // The app itself, running in the frame
+ const tv=$('#tv'),inTv=t>=15&&t<42.7
+ tv.style.opacity=inTv?Math.min(clamp((t-15)/.7),clamp((42.6-t)/.35)):0
+ const p=io((t-16.9)/1)
+ tv.style.transform=`translateY(${mix(0,64,p)}px) scale(${mix(1.0,.735,p)})`;tv.style.borderRadius=mix(0,26,p)+'px';tv.style.boxShadow=`0 0 0 ${7*p}px #1b1c20,0 50px 140px #000`
+ if(inTv||t<15){while(step<acts.length&&acts[step][0]<=t+1e-6)run(acts[step++][1])}
+ if(inTv){
+  const src=await wall(W.document.getElementById('w'),t);const g=$('#glow');if(p>0&&Math.floor(t*30)%6===0)g.style.backgroundImage=`url(${src})`
+ }
+ $('#glow').style.opacity=.5*p*(inTv?clamp((42.6-t)/.35):0)
+ for(const a of W.document.getAnimations()){a.pause();const end=a.effect.getComputedTiming().endTime,now=(+a.currentTime||0)+1000/30;now>=end?a.finish():a.currentTime=now}
+ // Studio
+ $('#i').style.opacity=fade(t,42.5,47.5,.4,.35);$('#browser').style.transform=`translateY(${mix(46,0,out((t-42.5)/.8))}px)`;$('#studio').style.transform=`translateY(0) scale(${mix(1,1.14,io((t-43.6)/3))})`;$('#studio').style.transformOrigin='88% 30%'
+ // Captions
+ const cap=T.caps.find(c=>t>=c[0]&&t<c[1])
+ $('#cap').textContent=cap?cap[2]:'';$('#sub').textContent=cap?cap[3]:''
+ if(cap){const o=fade(t,cap[0],cap[1],.35,.25),y=mix(22,0,out((t-cap[0])/.5));$('#cap').style.opacity=o;$('#sub').style.opacity=o*clamp((t-cap[0]-.18)/.3);$('#cap').style.transform=$('#sub').style.transform=`translateY(${y}px)`}
+ // End
+ $('#j').style.opacity=t<47.3?0:Math.min(clamp((t-47.3)/.7),clamp((54-t)/.7));if(t>=47)await wall($('#endbg'),t)
+ $('#logo').style.transform=`translateY(${mix(24,0,out((t-47.7)/.9))}px)`;$('#j1').style.opacity=clamp((t-48.5)/.5);$('#j2').style.opacity=clamp((t-49)/.5)
+}
+</script>

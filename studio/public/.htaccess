@@ -1,0 +1,4 @@
+DirectoryIndex index.php
+<FilesMatch "^(seed|core|manage|upload)\.php$">
+Require all denied
+</FilesMatch>

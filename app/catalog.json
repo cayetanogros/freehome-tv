@@ -1,0 +1,259 @@
+{
+ "collections": [
+  {
+   "id": "espacio",
+   "name": {
+    "en": "Space",
+    "es": "Espacio"
+   },
+   "videos": [
+    {
+     "file": "default/espacio-1.mp4",
+     "name": {
+      "en": "Space 01",
+      "es": "Espacio 01"
+     },
+     "size": 12892864,
+     "thumbnail": "default/thumbnails/espacio-1.jpg"
+    },
+    {
+     "file": "default/espacio-2.mp4",
+     "name": {
+      "en": "Space 02",
+      "es": "Espacio 02"
+     },
+     "size": 5969499,
+     "thumbnail": "default/thumbnails/espacio-2.jpg"
+    },
+    {
+     "file": "default/espacio-3.mp4",
+     "name": {
+      "en": "Space 03",
+      "es": "Espacio 03"
+     },
+     "size": 6387035,
+     "thumbnail": "default/thumbnails/espacio-3.jpg"
+    },
+    {
+     "file": "default/espacio-4.mp4",
+     "name": {
+      "en": "Space 04",
+      "es": "Espacio 04"
+     },
+     "size": 5785103,
+     "thumbnail": "default/thumbnails/espacio-4.jpg"
+    },
+    {
+     "file": "default/espacio-5.mp4",
+     "name": {
+      "en": "Space 05",
+      "es": "Espacio 05"
+     },
+     "size": 5589727,
+     "thumbnail": "default/thumbnails/espacio-5.jpg"
+    }
+   ]
+  },
+  {
+   "id": "paisaje",
+   "name": {
+    "en": "Landscape",
+    "es": "Paisaje"
+   },
+   "videos": [
+    {
+     "file": "default/paisaje-1.mp4",
+     "name": {
+      "en": "Landscape 01",
+      "es": "Paisaje 01"
+     },
+     "size": 7451636,
+     "thumbnail": "default/thumbnails/paisaje-1.jpg"
+    },
+    {
+     "file": "default/paisaje-2.mp4",
+     "name": {
+      "en": "Landscape 02",
+      "es": "Paisaje 02"
+     },
+     "size": 5599971,
+     "thumbnail": "default/thumbnails/paisaje-2.jpg"
+    },
+    {
+     "file": "default/paisaje-3.mp4",
+     "name": {
+      "en": "Landscape 03",
+      "es": "Paisaje 03"
+     },
+     "size": 11040064,
+     "thumbnail": "default/thumbnails/paisaje-3.jpg"
+    },
+    {
+     "file": "default/paisaje-4.mp4",
+     "name": {
+      "en": "Landscape 04",
+      "es": "Paisaje 04"
+     },
+     "size": 4688193,
+     "thumbnail": "default/thumbnails/paisaje-4.jpg"
+    }
+   ]
+  },
+  {
+   "id": "neon",
+   "name": {
+    "en": "Neon",
+    "es": "Neón"
+   },
+   "videos": [
+    {
+     "file": "default/neon-1.mp4",
+     "name": {
+      "en": "Neon 01",
+      "es": "Neón 01"
+     },
+     "size": 4137546,
+     "thumbnail": "default/thumbnails/neon-1.jpg"
+    },
+    {
+     "file": "default/neon-2.mp4",
+     "name": {
+      "en": "Neon 02",
+      "es": "Neón 02"
+     },
+     "size": 6791930,
+     "thumbnail": "default/thumbnails/neon-2.jpg"
+    },
+    {
+     "file": "default/neon-3.mp4",
+     "name": {
+      "en": "Neon 03",
+      "es": "Neón 03"
+     },
+     "size": 3938817,
+     "thumbnail": "default/thumbnails/neon-3.jpg"
+    }
+   ]
+  },
+  {
+   "id": "macro",
+   "name": {
+    "en": "Macro",
+    "es": "Macro"
+   },
+   "videos": [
+    {
+     "file": "default/macro-1.mp4",
+     "name": {
+      "en": "Macro 01",
+      "es": "Macro 01"
+     },
+     "size": 10386733,
+     "thumbnail": "default/thumbnails/macro-1.jpg"
+    },
+    {
+     "file": "default/macro-2.mp4",
+     "name": {
+      "en": "Macro 02",
+      "es": "Macro 02"
+     },
+     "size": 6125841,
+     "thumbnail": "default/thumbnails/macro-2.jpg"
+    }
+   ]
+  },
+  {
+   "author": {
+    "name": "@doganuraldesign",
+    "url": "https://www.instagram.com/doganuraldesign/"
+   },
+   "id": "cine",
+   "name": {
+    "en": "Cinema",
+    "es": "Cine"
+   },
+   "videos": [
+    {
+     "file": "cine/cine-3.mp4",
+     "name": {
+      "en": "Cinema 03",
+      "es": "Cine 03"
+     },
+     "size": 7389856,
+     "thumbnail": "cine/thumbnails/cine-3.jpg",
+     "credit": "@doganuraldesign"
+    },
+    {
+     "file": "cine/cine-4.mp4",
+     "name": {
+      "en": "Cinema 04",
+      "es": "Cine 04"
+     },
+     "size": 2737396,
+     "thumbnail": "cine/thumbnails/cine-4.jpg",
+     "credit": "@doganuraldesign"
+    },
+    {
+     "file": "cine/cine-5.mp4",
+     "name": {
+      "en": "Cinema 05",
+      "es": "Cine 05"
+     },
+     "size": 4178295,
+     "thumbnail": "cine/thumbnails/cine-5.jpg",
+     "credit": "@doganuraldesign"
+    },
+    {
+     "file": "cine/cine-7.mp4",
+     "name": {
+      "en": "Cinema 07",
+      "es": "Cine 07"
+     },
+     "size": 4897802,
+     "thumbnail": "cine/thumbnails/cine-7.jpg",
+     "credit": "@doganuraldesign"
+    },
+    {
+     "file": "cine/cine-9.mp4",
+     "name": {
+      "en": "Cinema 09",
+      "es": "Cine 09"
+     },
+     "size": 5873079,
+     "thumbnail": "cine/thumbnails/cine-9.jpg",
+     "credit": "@doganuraldesign"
+    },
+    {
+     "file": "cine/samurai.mp4",
+     "name": {
+      "en": "Samurai",
+      "es": "Samurái"
+     },
+     "size": 7050960,
+     "thumbnail": "cine/thumbnails/samurai.jpg"
+    }
+   ],
+   "images": [
+    {
+     "file": "cine-img/cine-img-24-min.jpg",
+     "name": {
+      "en": "Cinema image 01",
+      "es": "Cine imagen 01"
+     },
+     "size": 206270,
+     "thumbnail": "cine-img/thumbnails/cine-img-24.jpg"
+    },
+    {
+     "file": "cine-img/cine-img-26-min.jpg",
+     "name": {
+      "en": "Cinema image 02",
+      "es": "Cine imagen 02"
+     },
+     "size": 174605,
+     "thumbnail": "cine-img/thumbnails/cine-img-26.jpg"
+    }
+   ]
+  }
+ ],
+ "version": 1
+}

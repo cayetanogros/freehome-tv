@@ -1,0 +1,88 @@
+/* Superficies de edición. El acento se hereda de la configuración de inicio. */
+body{
+ --surface:linear-gradient(120deg,#1c1c20,#0e0e11);
+ --glass-panel:linear-gradient(125deg,#202023f7,#101013f5);
+ --paper:#f6f5f0;--muted:#ffffffbd;--line:1px solid #ffffff1c;
+ --soft:#ffffff0b;--active:#ffffff1a;--tile-radius:.85vw;
+ --shadow:0 1.4vw 4vw #0007;
+ --ring:0 0 0 .17vw var(--accent),0 0 0 .25vw #0006
+}
+#customize,#profiles,#schedule,#editor,#phone,#renewal,#shadeBar{
+ color:var(--paper);font:400 1.3vw/1.35 Arial,sans-serif;font-variant-numeric:tabular-nums
+}
+#customize h2,#profiles h2,#schedule h2,#renewal h2,#editor label,#phone strong{
+ display:block;font:500 2.15vw/1.2 Arial,sans-serif;letter-spacing:-.04em;margin:0
+}
+#customize p,#profiles p,#renewal small,#editor small,#shadeBar small,#schedule footer{
+ display:block;font-size:1.13vw;line-height:1.45;color:var(--muted)
+}
+#editor button,#phone button,#schedule button,#schedule input,#renewal>div>div,#profiles div,#profiles footer span{
+ border:var(--line);border-radius:var(--tile-radius);background:var(--soft);color:var(--paper);font-size:1.28vw
+}
+#editor button:focus,#phone button:focus,#schedule button:focus,#schedule input:focus,#editor input:focus,
+#renewal>div>div.selected,#profiles .chosen,#customize div.chosen{
+ outline:none;box-shadow:var(--ring);background-color:var(--active);color:white;transform:none
+}
+#editor button:nth-of-type(2),#schedule .commands .store,#customize div.store{
+ background:var(--paper);color:#141416;font-weight:600
+}
+#customize div.store.chosen,#schedule .commands .store:focus,#editor button:nth-of-type(2):focus{
+ box-shadow:0 0 0 .13vw #101012,0 0 0 .32vw var(--accent)
+}
+/* Vista de inicio a la izquierda, edición a la derecha */
+body.designing{background:#09090b}
+#customize,#profiles{background:var(--glass-panel);border-left:var(--line);box-shadow:-1vw 0 3vw #0005}
+#customize{padding:4vh 1.6vw;width:28vw}
+#customize h2{font-size:1.94vw}
+#customize p{margin:1vh 0 2.35vh}
+#customize div{font-size:1.16vw;padding:0 .82vw;height:4.65vh;border-radius:.64vw}
+#customize div.chosen{background:var(--active);font-weight:500}
+#customize div span,#profiles div span{color:var(--muted);font-weight:400}
+#customize div.chosen span,#profiles div.chosen span{color:white}
+#customize div.store span{color:#141416}
+#customize div.store{margin: .5vh 0}
+#profiles{width:37vw;padding:7vh 2.5vw;box-shadow:var(--shadow),0 0 0 100vw #0008}
+#profiles p{margin:1.2vh 0 3.8vh}
+#profiles div{padding:2.15vh 1.2vw;margin-bottom:1.55vh}
+#profiles div strong{font-weight:500}
+#profiles footer{border-top:var(--line);padding-top:3vh;margin:3.3vh 0 2.5vh;gap:.9vw}
+#profiles footer span{font-size:1.17vw;padding:1.55vh .98vw}
+#profiles footer span.chosen{background:var(--paper);color:#151518;box-shadow:none}
+#profiles footer+p{text-align:center}
+/* Fondos inteligentes */
+#schedule{background:var(--surface);padding:5vh 5.6vw}
+#schedule h2{font-size:2.45vw}
+#schedule .hours,#schedule .details label,#schedule .sceneTitle span,#schedule .scenes span{color:var(--muted)}
+#schedule .dayline{border-radius:1vw}
+#schedule .scenes button{border-radius:1vw}
+#schedule .scenes strong{font-weight:500;font-size:1.38vw}
+#schedule .commands{border-top:var(--line);padding-top:3vh;margin-top:3.8vh}
+#schedule .commands .enabled{color:var(--paper);border-color:var(--accent)}
+#schedule footer{margin-top:2.8vh}
+#schedule .details input{user-select:text}
+/* Mantener visible la vista previa detrás del editor y del degradado */
+#editor,#phone,#renewal,#shadeBar{
+ border:var(--line);border-radius:1.55vw;background:var(--glass-panel);box-shadow:var(--shadow)
+}
+#editor{left:12vw;bottom:6vh;width:76vw;padding:2.35vw;z-index:6}
+#editor label{font-size:1.9vw}
+#editor input{margin:2.5vh 0 3vh;font:400 1.4vw Arial;background:#0004;border:var(--line);padding:1.1vw;border-radius:var(--tile-radius);color:white;user-select:text}
+#editor button,#phone button{padding:1.55vh 1.6vw}
+#editor small{margin-top:2.4vh}
+#shadeBar{width:42vw;left:29vw;padding:1.9vw 2.25vw;font-size:1.32vw}
+#shadeBar strong{color:var(--paper);font-weight:500}
+#shadeBar div{background:#ffffff24;height:.42vw;margin:1.4vh 0 2.6vh}
+#shadeBar i{background:var(--accent)}
+#shadeBar small{text-align:center}
+#phone,#renewal{background:var(--surface);box-shadow:var(--shadow),0 0 0 100vw #0009}
+#phone{z-index:7;inset:20vh 18vw;padding:3.6vw;gap:3.4vw}
+#qr{flex:none}
+#qr:empty{display:none}
+#qr svg{width:22vw;height:22vw;margin:0;border-radius:.95vw;background:white}
+#message{font-size:1.39vw;line-height:1.5;color:var(--muted);margin:2.5vh 0 4vh}
+#renewal{width:51vw;padding:2.6vw}
+#renewal p{font-size:1.24vw;color:var(--muted);margin:2.2vh 0 3vh}
+#renewal>div>div{padding:1.6vh 1.15vw;margin:1.28vh 0}
+#renewal small{margin-top:2.7vh;border-top:var(--line);padding-top:2vh}
+#customize div.store.chosen{background:var(--paper);color:#141416}
+#customize div.store.chosen span{color:inherit}

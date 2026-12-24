@@ -1,0 +1,29 @@
+#schedule{position:fixed;inset:0;z-index:10;padding:6vh 5.6vw;background:radial-gradient(ellipse at 75% 0,#232731,#0c0d12 75%);font-size:1.35vw;font-variant-numeric:tabular-nums}
+#schedule .sceneTitle,#schedule .hours,#schedule .scenes,#schedule .commands,#schedule .details{display:flex;align-items:center;justify-content:space-between}
+#schedule h2{margin:0;font-size:2.55vw;letter-spacing:-.04em}
+#schedule .sceneTitle span{max-width:48%;color:#e0e0e6}
+#schedule .hours{margin:4.7vh 0 1.15vh;font-size:1.1vw;color:#bbbcc7}
+.dayline{display:flex;position:relative;height:.8vh;background:#222}
+.dayline b{position:absolute;background:white;width:.14vw;height:2.8vh;top:-1vh;box-shadow:0 0 .4vw #222}
+.scenes{margin:5vh 0;gap:1.32vw;justify-content:flex-start!important}
+#schedule button,#schedule input{background:#ffffff0b;border:1px solid #ffffff20;border-radius:.9vw;padding:1.75vh 1.3vw;font:inherit;color:white}
+#schedule button:focus,#schedule input:focus{box-shadow:0 0 0 .2vw var(--accent);outline:0;background:#ffffff20;transform:none}
+#schedule .scenes button{position:relative;overflow:hidden;padding:0;flex:0 0 16.7vw;text-align:left}
+#schedule .scenes img{width:100%;height:9.4vw;margin:0;display:block;object-fit:cover;border-radius:0}
+.scenes strong,.scenes span{display:block;margin:1.4vh 1vw 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.scenes span{font-size:1.14vw;color:#cdced7;margin:.65vh 1vw 2vh}
+.scenes i{position:absolute;bottom:0;left:0;right:0;height:.38vh}
+#schedule button.selected{border-color:var(--accent)}
+.details{gap:1.5vw}
+.details label{display:block;font-size:1.1vw;color:#bbbcc7;margin-bottom:1.2vh}
+.details div:first-child{width:31vw}
+.details div:last-child{width:20vw}
+.details button:not(.digit),.details input{width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.details span{margin:0 .6vw}
+#schedule.editingTime .digit:focus{background:#edece9;color:#111}
+.commands{margin-top:5vh;gap:1.15vw}
+#schedule .commands button{font-size:1.24vw}
+#schedule .commands .enabled{color:#9ce7c9}
+.commands button:nth-last-child(2){margin-left:auto}
+#schedule .commands .store{background:#edece9;color:#101117;font-weight:bold}
+#schedule footer{margin-top:3.4vh;color:#c1c3ce;font-size:1.15vw}

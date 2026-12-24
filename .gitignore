@@ -1,0 +1,11 @@
+node_modules/
+build/
+.DS_Store
+*.p12
+*.pri
+*.wgt
+.env
+.freehome-studio*/
+studio/public/media/*
+!studio/public/media/.htaccess
+__pycache__/

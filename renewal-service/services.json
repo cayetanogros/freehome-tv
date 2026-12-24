@@ -1,0 +1,1 @@
+{"id":"com.freehome.tv.renewal","description":"Keeps the LG Developer Mode session alive","services":[{"name":"com.freehome.tv.renewal"}],"requiredACG":["activity.operation"]}
