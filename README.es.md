@@ -2,7 +2,7 @@
 
 <p align="center"><b>Un inicio tranquilo para teles LG y Samsung. Tus apps, tu fondo y sin anuncios.</b><br><a href="README.md">English</a> · Español</p>
 
-<p align="center"><a href="https://cdn.jsdelivr.net/gh/cayetanogros/freehome-tv@main/docs/freehome-tv-es.mp4"><img src="docs/img/video-es.jpg" width="820" alt="Ver el vídeo de 54 segundos"></a><br><a href="https://cdn.jsdelivr.net/gh/cayetanogros/freehome-tv@main/docs/freehome-tv-es.mp4">▶ Ver el vídeo (54 s)</a></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/cayetanogros/freehome-tv@main/docs/freehome-tv-es.mp4"><img src="docs/img/video-es.jpg" width="820" alt="Ver el vídeo de 50 segundos"></a><br><a href="https://cdn.jsdelivr.net/gh/cayetanogros/freehome-tv@main/docs/freehome-tv-es.mp4">▶ Ver el vídeo (50 s)</a></p>
 
 ## El problema
 
