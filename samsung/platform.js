@@ -20,7 +20,10 @@ function launch(a){
     try{
      const source=info.connected.find(s=>s.type==='HDMI'&&s.number===inputs.indexOf(a)+1)
      if(!source)return tvMessage(a[0]+' sin señal')
-     tizen.tvwindow.setSource(source,()=>tizen.application.getCurrentApplication().hide(),fail)
+     // Hiding the app on its own returns to Smart Hub. The TV viewer is what shows the input.
+     tizen.tvwindow.setSource(source,()=>{
+      try{tizen.application.launch('org.tizen.tv-viewer',()=>tizen.application.getCurrentApplication().hide(),fail)}catch(e){fail(e)}
+     },fail)
     }catch(e){fail(e)}
    },fail)
    return
