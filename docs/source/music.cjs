@@ -7,14 +7,12 @@ const pad=(t,len,m,g)=>put(t,len,(s,x)=>{const e=Math.min(1,s/.9)*Math.min(1,(le
 const pluck=(t,m,g,pan)=>put(t,1.1,s=>{const f=hz(m);return g*Math.exp(-s*4.6)*Math.min(1,s/.004)*(Math.sin(6.2832*f*s)+.35*Math.sin(6.2832*2*f*s)*Math.exp(-s*6)+.12*Math.sin(6.2832*3.01*f*s)*Math.exp(-s*12))},pan,1)
 const kick=(t,g)=>put(t,.32,s=>g*Math.exp(-s*13)*Math.sin(6.2832*(46*s+ 5.2*(1-Math.exp(-s*34)))))
 const hat=(t,g)=>{let p=0;put(t,.06,s=>{const n=rnd(),h=n-p;p=n;return g*h*Math.exp(-s*75)},.25)}
-const whoosh=(t,len,g)=>{let y=0;put(t,len,(s,x)=>{y+=(.02+.22*Math.sin(3.14159*x))*(rnd()-y);return g*y*Math.sin(3.14159*x)**2})}
 const click=(t,g=.16)=>put(t,.07,s=>g*Math.exp(-s*70)*Math.sin(6.2832*1500*s)+g*.5*Math.exp(-s*120)*Math.sin(6.2832*2600*s))
 // Before: a restless low pulse
 for(const m of [38,45,50])pad(0,10.3,m,.05)
 for(let t=2.2;t<9.6;t+=.3){put(t,.2,s=>.12*Math.exp(-s*20)*Math.sin(6.2832*hz(38+(Math.round(t/.3)%8===5?1:0))*s)*1.4);if(t>2.9)hat(t+.15,.05)}
 for(const t of [3,3.85,4.7,5.55])put(t,.3,s=>.16*Math.exp(-s*14)*(Math.sin(6.2832*220*s)+Math.sin(6.2832*233*s)),0,.5)
-whoosh(6.15,.5,.5);put(7.6,.6,s=>.2*Math.exp(-s*7)*(Math.sin(6.2832*110*s)+Math.sin(6.2832*116.5*s)),0,1)
-put(9.65,.6,s=>.22*Math.exp(-s*5)*Math.sin(6.2832*(900*Math.exp(-s*7)+40)*s));whoosh(11.6,.9,.4)
+put(7.6,.6,s=>.2*Math.exp(-s*7)*(Math.sin(6.2832*110*s)+Math.sin(6.2832*116.5*s)),0,1)
 // After: 96 bpm, D major
 const beat=60/96,bars=[[50,57,62,66],[47,54,59,62],[43,50,59,62],[45,52,57,61]]
 for(let b=0;12+b*4*beat<47;b++){
